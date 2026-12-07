@@ -43,6 +43,26 @@ existing columns. If an existing `jobs.description` column has a length limit,
 migrate it to a text column before using long descriptions. The example uses a
 local SQLite database.
 
+## Prepare an application
+
+The application helper supports Workday and Greenhouse links. Copy
+`candidate_profile.example.json` to `candidate_profile.json` and enter the
+contact details you want reused. The local profile is excluded from Git; it
+contains personal information, so keep it private. Do not put account passwords
+in it.
+
+Run `python -B apply.py "APPLICATION_URL"` with a Workday or Greenhouse
+application URL. Firefox opens using a dedicated profile under
+`~/.job-alerts/firefox-profile` (or `JOB_ALERTS_FIREFOX_PROFILE` if set). Sign
+in to your existing account manually in that browser the first time, then
+navigate to the application form and press Enter in the terminal. The saved
+browser session may be reused on later runs.
+
+The helper only fills recognized, blank contact fields from the local profile.
+It does not fill custom questions, upload a resume, or submit the application.
+Review the form, answer anything it left blank, and submit it yourself. Keep
+Firefox open until you finish reviewing.
+
 Job sites vary: the browser waits for stable page text with job-related terms
 and rejects some common blocked pages, but sites requiring interaction or
 presenting a challenge can fail or return incomplete content. Errors are
